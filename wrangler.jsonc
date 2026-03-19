@@ -1,0 +1,27 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "servicedeploy",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-03-03",
+    "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "service",
+          "database_id": "0cff30e4-25fa-44d6-b655-79b188f364df"
+        }
+    ],
+    "secrets_store_secrets": [
+        {
+            "store_id": "0117a569f8dc425bb8353c3e21a9a4d8",
+            "binding": "SECRET",
+            "secret_name": "osamatag"
+        }
+    ],
+	"observability": {
+		"enabled": true
+	}
+}
